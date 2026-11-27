@@ -8,7 +8,7 @@
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{6861AE81-0D37-BBDA-7A2A-3706FA48469E}</ProjectGuid>
+    <ProjectGuid>{ECCFDD52-4D50-4044-8127-F4E9D5075190}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>ImplicateX.TinyCLR.Drivers.Memory</RootNamespace>
