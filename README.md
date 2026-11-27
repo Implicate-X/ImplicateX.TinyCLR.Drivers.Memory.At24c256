@@ -14,13 +14,18 @@ Create one driver instance per device address. The AT24C256C supports 7-bit addr
 using GHIElectronics.TinyCLR.Devices.I2c;
 using ImplicateX.TinyCLR.Drivers.Memory;
 
-I2cController controller = I2cController.GetDefault();
-using var eeprom = new At24c256v( controller, 0x56 );
+var i2cController = I2cController.FromName( FEZFeather.I2cBus.I2c1 );
 
-byte[] data = new byte[] { 0x12, 0x34, 0x56 };
-eeprom.Write( 0x0000, data );
-var readBack = new byte[ data.Length ];
-eeprom.Read( 0x0000, readBack );
+using var eeprom = new At24c256v( i2cController, 0x54 );
+VerifyDevice( eeprom );
+
+byte[] buffer = new byte[ 4 ];
+
+eeprom.Write( 0x1000, new byte[] { 0xDE, 0xAD, 0xBE, 0xEF } );
+eeprom.Read( 0x1000, buffer );
+
+Debug.WriteLine( $"Read back from AT24C256 at 0x{eeprom.Address:X2}: {BitConverter.ToString( buffer )}" );
+
 ```
 
 `Read` and `Write` also accept buffer offset/count arguments. Writes are split at 64-byte page boundaries to avoid the EEPROM's page-wrap behavior, and each page write waits for the maximum 5 ms write cycle. Requests outside the 32-KiB address range are rejected. Disposing an instance releases its I2C device; the controller remains available for other EEPROM instances.
